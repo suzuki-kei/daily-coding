@@ -43,7 +43,7 @@ function _daily-coding.to_workspace_path
 }
 
 #
-# 任意のパスをワークスペース名にパスに変換する.
+# 任意のパスをワークスペース名に変換する.
 # $1 がワークスペース外のパスである場合は空文字列を出力する.
 #
 function _daily-coding.to_workspace_name
