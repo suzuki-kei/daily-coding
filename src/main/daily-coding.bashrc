@@ -4,6 +4,7 @@ shopt -s extglob
 
 source "$(dirname -- "${BASH_SOURCE[0]}")/_daily-coding.common"
 source "$(dirname -- "${BASH_SOURCE[0]}")/_daily-coding.bash_complete"
+source "$(dirname -- "${BASH_SOURCE[0]}")/_daily-coding.sub-command.carry"
 source "$(dirname -- "${BASH_SOURCE[0]}")/_daily-coding.sub-command.cd"
 source "$(dirname -- "${BASH_SOURCE[0]}")/_daily-coding.sub-command.commit"
 source "$(dirname -- "${BASH_SOURCE[0]}")/_daily-coding.sub-command.diff"
@@ -17,7 +18,7 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/_daily-coding.sub-command.stats"
 function daily-coding
 {
     case "${1:-}" in
-        cd | commit | diff | help | ls | mkcd | push | random | stats)
+        carry | cd | commit | diff | help | ls | mkcd | push | random | stats)
             declare -r name="$1"
             shift 1
             _daily-coding.$name "$@"

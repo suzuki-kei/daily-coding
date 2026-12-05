@@ -33,6 +33,9 @@ function _daily-coding.help
             ${name} cd --root
                 リポジトリのルートディレクトリに移動します.
 
+            ${name} carry
+                未コミットのコレクションを今日のワークスペースに移動する.
+
             ${name} [N]
             ${name} cd [N]
                 今日を基準に N 個前後のワークスペースに移動します (デフォルトは N=0).

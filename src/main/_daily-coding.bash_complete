@@ -95,6 +95,7 @@ function _daily-coding._bash_complete
                 '-h'
                 '--help'
                 '--root'
+                'carry'
                 'cd'
                 'commit'
                 'diff'

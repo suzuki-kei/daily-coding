@@ -40,6 +40,7 @@ function main
         test._daily-coding.workspaces
         test._daily-coding.collections
         test._daily-coding.generate_jsonl
+        test._daily-coding.carry
         test._daily-coding.cd
         test._daily-coding.commit
         test._daily-coding.diff
@@ -724,6 +725,11 @@ EOS
 )"
     assert_equal "${expected}" \
                  "$(_daily-coding.collections)"
+}
+
+function test._daily-coding.carry
+{
+    echo 'TODO'
 }
 
 function test._daily-coding.cd
