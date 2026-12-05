@@ -104,6 +104,12 @@ function setup
         mkdir -p -- "$(dirname -- "${file_path}")"
         touch -- "${file_path}"
     done
+
+    {
+        git init
+        git add .
+        git commit -m 'Add test data'
+    } > /dev/null
 }
 
 function test._daily-coding.escape_regexp
@@ -648,35 +654,35 @@ function test._daily-coding.locate_workspace
 function test._daily-coding.generate_jsonl
 {
     declare -ar expected="$(cat <<EOS | sed -r 's/^ +//'
-        {"year": "2022", "year_month": "2022-12", "workspace": "2022-12-31", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "partition-2way/main.c", "extension": ".c", "lines": 0}
-        {"year": "2022", "year_month": "2022-12", "workspace": "2022-12-31", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "partition-2way/Makefile", "extension": "partition-2way/Makefile", "lines": 0}
-        {"year": "2022", "year_month": "2022-12", "workspace": "2022-12-31", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "partition-3way/main.c", "extension": ".c", "lines": 0}
-        {"year": "2022", "year_month": "2022-12", "workspace": "2022-12-31", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "partition-3way/Makefile", "extension": "partition-3way/Makefile", "lines": 0}
         {"year": "2022", "year_month": "2022-12", "workspace": "2022-12-31", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "README.md", "extension": ".md", "lines": 0}
-        {"year": "2023", "year_month": "2023-01", "workspace": "2023-01-01", "collection_base_name": "binary-search", "collection": "binary-search.cpp", "language": "cpp", "file": "main.cpp", "extension": ".cpp", "lines": 0}
+        {"year": "2022", "year_month": "2022-12", "workspace": "2022-12-31", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "partition-2way/Makefile", "extension": "partition-2way/Makefile", "lines": 0}
+        {"year": "2022", "year_month": "2022-12", "workspace": "2022-12-31", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "partition-2way/main.c", "extension": ".c", "lines": 0}
+        {"year": "2022", "year_month": "2022-12", "workspace": "2022-12-31", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "partition-3way/Makefile", "extension": "partition-3way/Makefile", "lines": 0}
+        {"year": "2022", "year_month": "2022-12", "workspace": "2022-12-31", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "partition-3way/main.c", "extension": ".c", "lines": 0}
         {"year": "2023", "year_month": "2023-01", "workspace": "2023-01-01", "collection_base_name": "binary-search", "collection": "binary-search.cpp", "language": "cpp", "file": "Makefile", "extension": "Makefile", "lines": 0}
+        {"year": "2023", "year_month": "2023-01", "workspace": "2023-01-01", "collection_base_name": "binary-search", "collection": "binary-search.cpp", "language": "cpp", "file": "main.cpp", "extension": ".cpp", "lines": 0}
+        {"year": "2023", "year_month": "2023-02", "workspace": "2023-02-02", "collection_base_name": "numerical-sequence", "collection": "numerical-sequence.force", "language": "force", "file": "Makefile", "extension": "Makefile", "lines": 0}
         {"year": "2023", "year_month": "2023-02", "workspace": "2023-02-02", "collection_base_name": "numerical-sequence", "collection": "numerical-sequence.force", "language": "force", "file": "factorial.fs", "extension": ".fs", "lines": 0}
         {"year": "2023", "year_month": "2023-02", "workspace": "2023-02-02", "collection_base_name": "numerical-sequence", "collection": "numerical-sequence.force", "language": "force", "file": "fibonacci.fs", "extension": ".fs", "lines": 0}
         {"year": "2023", "year_month": "2023-02", "workspace": "2023-02-02", "collection_base_name": "numerical-sequence", "collection": "numerical-sequence.force", "language": "force", "file": "fizz-buzz.fs", "extension": ".fs", "lines": 0}
         {"year": "2023", "year_month": "2023-02", "workspace": "2023-02-02", "collection_base_name": "numerical-sequence", "collection": "numerical-sequence.force", "language": "force", "file": "main.fs", "extension": ".fs", "lines": 0}
-        {"year": "2023", "year_month": "2023-02", "workspace": "2023-02-02", "collection_base_name": "numerical-sequence", "collection": "numerical-sequence.force", "language": "force", "file": "Makefile", "extension": "Makefile", "lines": 0}
-        {"year": "2025", "year_month": "2025-10", "workspace": "2025-10-10", "collection_base_name": "merge-sort", "collection": "merge-sort.scm", "language": "scm", "file": "main.scm", "extension": ".scm", "lines": 0}
         {"year": "2025", "year_month": "2025-10", "workspace": "2025-10-10", "collection_base_name": "merge-sort", "collection": "merge-sort.scm", "language": "scm", "file": "Makefile", "extension": "Makefile", "lines": 0}
-        {"year": "2025", "year_month": "2025-10", "workspace": "2025-10-10", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "main.c", "extension": ".c", "lines": 0}
+        {"year": "2025", "year_month": "2025-10", "workspace": "2025-10-10", "collection_base_name": "merge-sort", "collection": "merge-sort.scm", "language": "scm", "file": "main.scm", "extension": ".scm", "lines": 0}
         {"year": "2025", "year_month": "2025-10", "workspace": "2025-10-10", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "Makefile", "extension": "Makefile", "lines": 0}
-        {"year": "2025", "year_month": "2025-11", "workspace": "2025-11-11", "collection_base_name": "binary-search", "collection": "binary-search.ruby", "language": "ruby", "file": "main.rb", "extension": ".rb", "lines": 0}
+        {"year": "2025", "year_month": "2025-10", "workspace": "2025-10-10", "collection_base_name": "quick-sort", "collection": "quick-sort.c", "language": "c", "file": "main.c", "extension": ".c", "lines": 0}
         {"year": "2025", "year_month": "2025-11", "workspace": "2025-11-11", "collection_base_name": "binary-search", "collection": "binary-search.ruby", "language": "ruby", "file": "Makefile", "extension": "Makefile", "lines": 0}
-        {"year": "2025", "year_month": "2025-11", "workspace": "2025-11-11", "collection_base_name": "bit-count", "collection": "bit-count.c", "language": "c", "file": "main.c", "extension": ".c", "lines": 0}
+        {"year": "2025", "year_month": "2025-11", "workspace": "2025-11-11", "collection_base_name": "binary-search", "collection": "binary-search.ruby", "language": "ruby", "file": "main.rb", "extension": ".rb", "lines": 0}
         {"year": "2025", "year_month": "2025-11", "workspace": "2025-11-11", "collection_base_name": "bit-count", "collection": "bit-count.c", "language": "c", "file": "Makefile", "extension": "Makefile", "lines": 0}
+        {"year": "2025", "year_month": "2025-11", "workspace": "2025-11-11", "collection_base_name": "bit-count", "collection": "bit-count.c", "language": "c", "file": "main.c", "extension": ".c", "lines": 0}
+        {"year": "2025", "year_month": "2025-12", "workspace": "2025-12-12", "collection_base_name": "fizz-buzz", "collection": "fizz-buzz.shell", "language": "shell", "file": "Makefile", "extension": "Makefile", "lines": 0}
         {"year": "2025", "year_month": "2025-12", "workspace": "2025-12-12", "collection_base_name": "fizz-buzz", "collection": "fizz-buzz.shell", "language": "shell", "file": "fizz-buzz.sed", "extension": ".sed", "lines": 0}
         {"year": "2025", "year_month": "2025-12", "workspace": "2025-12-12", "collection_base_name": "fizz-buzz", "collection": "fizz-buzz.shell", "language": "shell", "file": "main.sh", "extension": ".sh", "lines": 0}
-        {"year": "2025", "year_month": "2025-12", "workspace": "2025-12-12", "collection_base_name": "fizz-buzz", "collection": "fizz-buzz.shell", "language": "shell", "file": "Makefile", "extension": "Makefile", "lines": 0}
-        {"year": "$(date --date '2 days ago' '+%Y')", "year_month": "$(date --date '2 days ago' '+%Y-%m')", "workspace": "$(date --date '2 days ago' '+%Y-%m-%d')", "collection_base_name": "cat", "collection": "cat.brainfuck", "language": "brainfuck", "file": "cat.b", "extension": ".b", "lines": 0}
         {"year": "$(date --date '2 days ago' '+%Y')", "year_month": "$(date --date '2 days ago' '+%Y-%m')", "workspace": "$(date --date '2 days ago' '+%Y-%m-%d')", "collection_base_name": "cat", "collection": "cat.brainfuck", "language": "brainfuck", "file": "Makefile", "extension": "Makefile", "lines": 0}
-        {"year": "$(date --date '1 days ago' '+%Y')", "year_month": "$(date --date '1 days ago' '+%Y-%m')", "workspace": "$(date --date '1 days ago' '+%Y-%m-%d')", "collection_base_name": "cat", "collection": "cat.brainfuck", "language": "brainfuck", "file": "cat.b", "extension": ".b", "lines": 0}
+        {"year": "$(date --date '2 days ago' '+%Y')", "year_month": "$(date --date '2 days ago' '+%Y-%m')", "workspace": "$(date --date '2 days ago' '+%Y-%m-%d')", "collection_base_name": "cat", "collection": "cat.brainfuck", "language": "brainfuck", "file": "cat.b", "extension": ".b", "lines": 0}
         {"year": "$(date --date '1 days ago' '+%Y')", "year_month": "$(date --date '1 days ago' '+%Y-%m')", "workspace": "$(date --date '1 days ago' '+%Y-%m-%d')", "collection_base_name": "cat", "collection": "cat.brainfuck", "language": "brainfuck", "file": "Makefile", "extension": "Makefile", "lines": 0}
-        {"year": "$(date --date '0 days ago' '+%Y')", "year_month": "$(date --date '0 days ago' '+%Y-%m')", "workspace": "$(date --date '0 days ago' '+%Y-%m-%d')", "collection_base_name": "cat", "collection": "cat.brainfuck", "language": "brainfuck", "file": "cat.b", "extension": ".b", "lines": 0}
+        {"year": "$(date --date '1 days ago' '+%Y')", "year_month": "$(date --date '1 days ago' '+%Y-%m')", "workspace": "$(date --date '1 days ago' '+%Y-%m-%d')", "collection_base_name": "cat", "collection": "cat.brainfuck", "language": "brainfuck", "file": "cat.b", "extension": ".b", "lines": 0}
         {"year": "$(date --date '0 days ago' '+%Y')", "year_month": "$(date --date '0 days ago' '+%Y-%m')", "workspace": "$(date --date '0 days ago' '+%Y-%m-%d')", "collection_base_name": "cat", "collection": "cat.brainfuck", "language": "brainfuck", "file": "Makefile", "extension": "Makefile", "lines": 0}
+        {"year": "$(date --date '0 days ago' '+%Y')", "year_month": "$(date --date '0 days ago' '+%Y-%m')", "workspace": "$(date --date '0 days ago' '+%Y-%m-%d')", "collection_base_name": "cat", "collection": "cat.brainfuck", "language": "brainfuck", "file": "cat.b", "extension": ".b", "lines": 0}
 EOS
 )"
 
