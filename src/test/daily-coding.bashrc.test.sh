@@ -111,6 +111,8 @@ function setup
         git add .
         git commit -m 'Add test data'
     } > /dev/null
+
+    # TODO コミットされていないテストファイルを追加する
 }
 
 function test._daily-coding.escape_regexp
