@@ -7,15 +7,16 @@ function _daily-coding.carry
         return 1
     fi
 
+    declare -r root_path="$(_daily-coding.root_path)"
     declare -r root_workspace_path="$(_daily-coding.root_workspace_path)"
     declare -r year="$(date '+%Y')"
     declare -r today_workspace_name="$(date '+%Y-%m-%d')"
-    declare -r today_workspace_path="$(_daily-coding.root_workspace_path)/${year}/${today_workspace_name}"
+    declare -r today_workspace_path="${root_workspace_path}/${year}/${today_workspace_name}"
     mkdir -p -- "${today_workspace_path}"
 
     while IFS= read -r source_collection_path
     do
-        mv "$(_daily-coding.root_path)/${source_collection_path}" "${today_workspace_path}"
-    done < <(git status -s "${root_workspace_path}" | grep '^?? ' | cut -d' ' -f2-)
+        mv "${root_path}/${source_collection_path}" "${today_workspace_path}"
+    done < <(git -C "${root_path}" status -s "${root_workspace_path}" | grep '^?? ' | cut -d' ' -f2-)
 }
 
