@@ -11,10 +11,10 @@ main ::
 main =
     do
         gen <- getStdGen
-        gen' <- foldM folder gen demonstratinos
+        gen' <- foldM folder gen demonstrations
         pure ()
     where
-        demonstratinos =
+        demonstrations =
             [
                 selectionWithoutReplacement (0, 9) 20,
                 selectionWithoutReplacement (10, 99) 20
