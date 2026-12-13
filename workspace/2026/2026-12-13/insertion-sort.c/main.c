@@ -19,7 +19,6 @@ int random_range(Range range);
 void print_array(const int *array, int n);
 int is_sorted(const int *array, int n);
 void insertion_sort(int *array, int n);
-void swap_int(int *value1, int *value2);
 
 int main(void)
 {
@@ -94,12 +93,5 @@ void insertion_sort(int *array, int n)
 
         array[i] = value;
     }
-}
-
-void swap_int(int *value1, int *value2)
-{
-    const int temporary = *value1;
-    *value1 = *value2;
-    *value2 = temporary;
 }
 
