@@ -146,24 +146,20 @@ Range partition_2way(int *array, Range range)
 Range partition_3way(int *array, Range range)
 {
     int i = range.begin;
-    int less_end = range.begin;
-    int greater_begin = range.end;
+    Range middle = range;
     const int pivot = array[random_range(range)];
 
-    while (i < greater_begin)
+    while (i < middle.end)
     {
         if (array[i] < pivot)
-            swap_int(&array[less_end++], &array[i++]);
+            swap_int(&array[middle.begin++], &array[i++]);
         else if (array[i] > pivot)
-            swap_int(&array[i], &array[--greater_begin]);
+            swap_int(&array[i], &array[--middle.end]);
         else
             i++;
     }
 
-    return (Range) {
-        .begin = less_end,
-        .end = greater_begin,
-    };
+    return middle;
 }
 
 void swap_int(int *value1, int *value2)
