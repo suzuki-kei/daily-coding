@@ -12,8 +12,6 @@ type Range struct {
     End int
 }
 
-type Partition func(xs []int, r Range) Range
-
 func main() {
     valueRange := Range { Begin: 10, End: 100 }
     xs := generateRandomValues(20, valueRange)
