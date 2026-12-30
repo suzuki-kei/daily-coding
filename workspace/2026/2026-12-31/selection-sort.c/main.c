@@ -81,7 +81,7 @@ int is_sorted(const int *array, int n)
 
 void selection_sort(int *array, int n)
 {
-    for (int begin = 0; begin < n - 1; begin++)
+    for (int begin = 0; begin + 1 < n; begin++)
     {
         int minimum_index = begin;
 
