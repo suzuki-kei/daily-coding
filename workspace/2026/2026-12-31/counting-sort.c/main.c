@@ -36,7 +36,7 @@ void initialize(void)
 void demonstrate(void)
 {
     demonstrate_step("value = [0, 10)", (range_t) { 0, 10 });
-    demonstrate_step("value = [10, 100)", (range_t) { 0, 100 });
+    demonstrate_step("value = [10, 100)", (range_t) { 10, 100 });
 }
 
 void demonstrate_step(const char *label, range_t value_range)
