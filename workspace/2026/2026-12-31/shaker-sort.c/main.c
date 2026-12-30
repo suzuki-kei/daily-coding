@@ -86,13 +86,13 @@ void shaker_sort(int *array, int n)
 
     while (first < last)
     {
-        for (int i = first; i < last; i++)
+        for (int i = first; i + 1 <= last; i++)
             if (array[i] > array[i + 1])
                 swap(&array[i], &array[i + 1]);
 
         last--;
 
-        for (int i = last; i > first; i--)
+        for (int i = last; i - 1 >= first; i--)
             if (array[i] < array[i - 1])
                 swap(&array[i], &array[i - 1]);
 
