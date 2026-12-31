@@ -37,7 +37,7 @@ void initialize(void)
 void demonstrate(void)
 {
     int array[20];
-    range_t value_range = { .begin = 10, .end = 100 };
+    const range_t value_range = { .begin = 10, .end = 100 };
     set_random_values(array, ARRAY_LENGTH(array), value_range);
     print_array(array, ARRAY_LENGTH(array));
     comb_sort(array, ARRAY_LENGTH(array));
