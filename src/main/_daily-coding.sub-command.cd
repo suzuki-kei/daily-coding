@@ -24,6 +24,8 @@ function _daily-coding.cd
         declare -r base_workspace_name="$(date '+%Y-%m-%d')"
         declare -r base_workspace_path="$(_daily-coding.root_workspace_path)/${year}/${base_workspace_name}"
 
+        mkdir -p "${base_workspace_path}"
+
         declare -r target_workspace_path="$(
             _daily-coding.locate_workspace "${base_workspace_path}" ${n}
         )"
