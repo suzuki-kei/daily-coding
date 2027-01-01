@@ -47,7 +47,7 @@ void demonstrate(void)
 
 void demonstrate_step(const char *label, partition_t partition)
 {
-    printf("==== %s\n", label);
+    printf("# %s\n", label);
 
     int array[20];
     const range_t value_range = { .begin = 10, .end = 100 };
