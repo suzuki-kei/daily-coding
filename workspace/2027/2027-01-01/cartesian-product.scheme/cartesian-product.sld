@@ -12,20 +12,29 @@
 
         (define cartesian-product
             (lambda (xss)
+                (define flatten
+                    (lambda (xss)
+                        (apply append xss)))
+                (define prepend-all
+                    (lambda (x yss)
+                        (map
+                            (lambda (ys)
+                                (cons x ys))
+                            yss)))
+                (define combine
+                    (lambda (xs yss)
+                        (flatten
+                            (map
+                                (lambda (x)
+                                    (prepend-all x yss))
+                                xs))))
                 (cond
                     ((null? xss)
                         '(()))
                 (else
-                    (let ((yss (cartesian-product (cdr xss))))
-                        (apply
-                            append
-                            (map
-                                (lambda (x)
-                                    (map
-                                        (lambda (ys)
-                                            (cons x ys))
-                                        yss))
-                                (car xss))))))))
+                    (combine
+                        (car xss)
+                        (cartesian-product (cdr xss)))))))
 
     )
 )
