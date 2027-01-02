@@ -58,21 +58,30 @@ sub shell_sort
     my ($values_aref) = @_;
     my $n = scalar(@$values_aref);
 
-    for (my $end = 1; $end < $n; $end++) {
-        my $i = $end;
-        my $value = $values_aref->[$end];
+    for (my $gap = to_initial_gap($n); $gap >= 1; $gap = int($gap / 3)) {
+        for (my $end = $gap; $end < $n; $end++) {
+            my $i = $end;
+            my $value = $values_aref->[$end];
 
-        while ($i >= 1 && $value < $values_aref->[$i - 1]) {
-            $values_aref->[$i] = $values_aref->[$i - 1];
-            $i--;
+            while ($i >= $gap && $value < $values_aref->[$i - $gap]) {
+                $values_aref->[$i] = $values_aref->[$i - $gap];
+                $i -= $gap;
+            }
+            $values_aref->[$i] = $value;
         }
-        $values_aref->[$i] = $value;
     }
 }
 
-sub swap
+sub to_initial_gap
 {
-    ($_[0], $_[1]) = ($_[1], $_[0]);
+    my ($n) = @_;
+    my $gap = 1;
+
+    while ($gap * 3 + 1 < $n) {
+        $gap = $gap * 3 + 1;
+    }
+
+    return $gap;
 }
 
 unless (caller) {
