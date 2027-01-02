@@ -14,16 +14,17 @@ function _daily-coding.carry
     declare -r today_workspace_path="${root_workspace_path}/${year}/${today_workspace_name}"
     mkdir -p -- "${today_workspace_path}"
 
-    declare source_path
-    declare destination_path
+    declare collection_name
+    declare destination_workspace_path
 
     while IFS= read -r source_collection_path
     do
         source_collection_path="${root_path%/}/${source_collection_path%/}"
-        destination_path="${today_workspace_path%/}"
+        collection_name="$(_daily-coding.to_collection_name "${source_collection_path}")"
+        destination_workspace_path="${today_workspace_path%/}"
 
-        if [[ "${source_collection_path}" != "${destination_path}" ]]; then
-            mv "${source_collection_path}" "${destination_path}"
+        if [[ "${source_collection_path}" != "${destination_workspace_path}/${collection_name}" ]]; then
+            echo mv "${source_collection_path}" "${destination_workspace_path}"
         fi
     done < <(git -C "${root_path}" status --porcelain "${root_workspace_path}" | grep '^?? ' | cut -d' ' -f2-)
 }
