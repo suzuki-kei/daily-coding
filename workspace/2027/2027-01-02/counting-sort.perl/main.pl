@@ -69,7 +69,7 @@ sub counting_sort
     my @counts = (0) x $n_counts;
 
     for (my $i = 0; $i < $n; $i++) {
-        @counts[$values_aref->[$i] - $value_range_href->{begin}]++;
+        $counts[$values_aref->[$i] - $value_range_href->{begin}]++;
     }
 
     my $output_index = 0;
