@@ -43,24 +43,28 @@
 
         ; (= (length xss) 3) の場合
         (test* "#8"
+            '((a b d) (a b e) (a b f)
+              (a c d) (a c e) (a c f))
+            (cartesian-product '((a) (b c) (d e f))))
+        (test* "#9"
             '((a b e) (a b f)
               (a c e) (a c f)
               (a d e) (a d f))
             (cartesian-product '((a) (b c d) (e f))))
-        (test* "#9"
+        (test* "#10"
             '((a c d) (a c e) (a c f)
               (b c d) (b c e) (b c f))
             (cartesian-product '((a b) (c) (d e f))))
-        (test* "#10"
+        (test* "#11"
             '((a c f) (a d f) (a e f)
               (b c f) (b d f) (b e f))
             (cartesian-product '((a b) (c d e) (f))))
-        (test* "#11"
+        (test* "#12"
             '((a d e) (a d f)
               (b d e) (b d f)
               (c d e) (c d f))
             (cartesian-product '((a b c) (d) (e f))))
-        (test* "#12"
+        (test* "#13"
             '((a d f) (a e f)
               (b d f) (b e f)
               (c d f) (c e f))
